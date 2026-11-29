@@ -62,18 +62,21 @@ claude mcp add --transport http condoredge https://condoredge.com/api/mcp
 
 ---
 
-## 72 Live Tools (Flagship Highlights)
+## 44 Canonical Tools (9 Flagships + 35 Quantitative Terminals)
 
-| Tool | Description |
+| Flagship Tool | Description |
 | :--- | :--- |
-| `prediction_markets_edges` | Fee-adjusted Kalshi & Polymarket `+EV` edges vs. CME FedWatch OIS, TIPS, Cleveland Fed nowcasts, and Cboe/Deribit vol surfaces (with `US_REGULATED` / `GLOBAL` router and 1/4 Kelly sizing). |
+| `prediction_markets_edges` | Live actionable fee-adjusted Kalshi & Polymarket `+EV` edges vs. CME FedWatch OIS, TIPS, Cleveland Fed nowcasts, and Cboe/Deribit vol surfaces (`US_REGULATED` / `GLOBAL` fee router, 1/4 Kelly sizing, `single_meeting_step` scope). |
 | `central_bank_probabilities` | Live OIS/futures implied policy rate paths, next-meeting cut/hold/hike probabilities across 10 major central banks (`FED`, `ECB`, `BOE`, `BOC`, `BOJ`, `RBA`, `RBI`, `BCB`, `BANXICO`, `BOK`). |
-| `options_vol_surface` | Live spot/forward vol surfaces, 25-delta skew, term structure, Zero-Gamma Flip, Dealer Gamma (`GEX`), `Vanna`, `Charm`, and `Pin Risk`. |
+| `options_vol_surface` | Live spot/forward vol surfaces, 25-delta skew, Zero-Gamma Flip, Dealer Gamma (`GEX`), 2nd-order `Vanna` & `Charm` dealer futures hedge flows, and `Pin Risk`. |
 | `econ_nowcast_cliffs` | Posterior macroeconomic nowcast probability densities and agency rounding-interval cliff distributions. |
-| `prediction_markets_track_record` | Forward-only SHA-256 pre-settlement signal snapshot ledger. |
+| `prediction_markets_track_record` | Forward-only SHA-256 pre-settlement signal snapshot ledger, CLV drift & Brier calibration. |
 | `prediction_markets_conditional_matrix` | Cross-asset conditional macro what-if probability shifts and correlation-adjusted matrices. |
+| `condor_dispatch_latest` | Latest published weekly Condor Dispatch cross-asset dossier (Pro full dossier / Free Setup #1 teaser). |
+| `cb_nlp_statement_diff` | Live NLP hawkish/dovish stance scores and word-level statement diffs across `FED`, `ECB`, `BOE`, and `BOJ`. |
+| `system_data_provenance` | Real-time upstream feed health, cache age, and SLA provenance audit across all live modules. |
 
-Plus 66 additional tools covering US & G10 sovereign yield curves, Fed Net Liquidity, CFTC COT positioning, corporate credit spread ladders, Strait of Hormuz oil flow surveillance, equity valuations, and Black-Scholes Greeks.
+Plus 35 canonical market-intelligence tools covering US & G10 sovereign yield curves, Fed liquidity conditions, CFTC COT positioning, corporate credit spread ladders, AI30 index, equity valuations, smart earnings, and Black-Scholes Greeks (all legacy v1 aliases remain backwards-compatible in `tools/call`).
 
 ---
 
