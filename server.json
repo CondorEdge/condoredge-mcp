@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.condoredge/mcp",
+  "title": "CondorEdge Financial Intelligence",
+  "description": "Live macro, central bank OIS, options GEX/Vanna/Charm & Kalshi/Polymarket +EV arbitrage MCP server.",
+  "version": "1.0.0",
+  "websiteUrl": "https://condoredge.com",
+  "repository": {
+    "url": "https://github.com/CondorEdge/condoredge-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://condoredge.com/api/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://condoredge.com/api/mcp/oauth"
+    }
+  ]
+}
