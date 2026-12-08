@@ -1,0 +1,17 @@
+# Smithery Remote MCP Configuration for CondorEdge (com.condoredge/mcp)
+runtime: container
+startCommand:
+  type: http
+  url: https://condoredge.com/api/mcp
+  configSchema:
+    type: object
+    required: []
+    properties:
+      apiKey:
+        type: string
+        title: CondorEdge Bearer API Key (Optional)
+        description: >-
+          Optional CondorEdge Bearer API key (`ce_free_*` for 15 calls/day at $0 or
+          `ce_pro_*` for 50-1,000 calls/day). Leave blank for the unauthenticated
+          3 calls/day sandbox, or authenticate via OAuth 2.1 at https://condoredge.com/api/mcp/oauth.
+exampleConfig: {}

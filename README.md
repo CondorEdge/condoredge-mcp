@@ -1,85 +1,64 @@
-# CondorEdge Financial Intelligence MCP Server
+# CondorEdge Institutional Financial Intelligence MCP Server (`com.condoredge/mcp`)
 
-[![CondorEdge MCP connector](https://glama.ai/mcp/connectors/com.condoredge/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.condoredge/mcp)
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.condoredge%2Fmcp-38BDF8)](https://registry.modelcontextprotocol.io/v0.1/servers?search=condoredge)
-[![License: MIT](https://img.shields.io/badge/License-MIT-FFB91B.svg)](./LICENSE)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-com.condoredge%2Fmcp-38BDF8)](https://registry.modelcontextprotocol.io/?q=com.condoredge%2Fmcp)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_CondorEdge_MCP-FFB91B)](cursor://anysphere.cursor-mcp/install?name=condoredge&config=eyJ1cmwiOiJodHRwczovL2NvbmRvcmVkZ2UuY29tL2FwaS9tY3AifQ%3D%3D)
 
-Official remote **Model Context Protocol (MCP)** server for **[CondorEdge](https://condoredge.com?utm_source=github_mcp)** — institutional-grade macroeconomic intelligence, central bank OIS policy paths, multi-asset options volatility & dealer gamma (`GEX`, `Vanna`, `Charm`, `Pin Risk`), economic nowcast probability cliffs, and fee-adjusted Kalshi & Polymarket `+EV` prediction-market arbitrage.
+Connect **Claude**, **ChatGPT**, **Cursor**, **Windsurf**, and custom research agents to CondorEdge's real-time institutional financial intelligence over **Streamable HTTP** (`2026-07-28`) and **1-Click OAuth 2.1**.
 
-- **Streamable HTTP Endpoint (`2026-07-28` & `2025-11-25`):** `https://condoredge.com/api/mcp`
-- **1-Click OAuth 2.1 Connector Endpoint (PKCE + CIMD):** `https://condoredge.com/api/mcp/oauth`
-- **SSE Fallback Endpoint:** `https://condoredge.com/mcp`
-- **Well-Known Discovery Manifests:** [`/.well-known/mcp.json`](https://condoredge.com/.well-known/mcp.json) · [`/llms.txt`](https://condoredge.com/llms.txt) · [`/compare/best-financial-mcp-servers`](https://condoredge.com/compare/best-financial-mcp-servers)
-
----
-
-## 1-Click Connect (Claude Web/Mobile & ChatGPT)
-
-Add CondorEdge as a Custom Connector using the OAuth 2.1 endpoint:
-
-```text
-https://condoredge.com/api/mcp/oauth
-```
-
-Your client automatically discovers `/.well-known/oauth-protected-resource/api/mcp/oauth` and `/.well-known/oauth-authorization-server/api/mcp/oauth`, completes PKCE `S256` login, and mints a `ce_oat_*` Bearer token bound to your account tier.
+- **AI Capability & Canonical Data Catalog:** https://condoredge.com/ai
+- **60-Second Interactive MCP Setup Console:** https://condoredge.com/mcp
+- **Streamable HTTP Endpoint:** `https://condoredge.com/api/mcp`
+- **OAuth 2.1 Connector (Claude Web/Mobile & ChatGPT):** `https://condoredge.com/api/mcp/oauth`
+- **MCP Server Card:** `https://condoredge.com/.well-known/mcp/server-card.json`
+- **Discovery Manifests:** `https://condoredge.com/.well-known/mcp.json` · `https://condoredge.com/llms.txt` · `https://condoredge.com/api/canonical/index`
 
 ---
 
-## Cursor, Claude Desktop & Claude Code (`mcp.json`)
+## 1-Click Client Setup
 
-### Claude Code CLI
-
-```bash
-claude mcp add --transport http condoredge https://condoredge.com/api/mcp
-```
-
-### `mcp.json` (Zero-Key Demo or Personal Bearer Key)
+### Add to Cursor (1-Click Install)
+Click the badge above or paste into `.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "condoredge": {
-      "url": "https://condoredge.com/api/mcp",
-      "headers": {
-        "Authorization": "Bearer ce_free_YOUR_KEY"
-      }
+      "url": "https://condoredge.com/api/mcp"
     }
   }
 }
 ```
 
-> Remove the `"headers"` block to try up to **3 unauthenticated demo calls/day** per IP (`6/day` per `/24` subnet).
+To unlock higher rate limits (`15/day` Free `$0` or `50–1,000/day` Pro), generate a personal Bearer key at [condoredge.com/mcp](https://condoredge.com/mcp) and add `"headers": { "Authorization": "Bearer YOUR_KEY" }`.
+
+### Claude Web, Desktop & ChatGPT (Zero-Key OAuth 2.1)
+Add a custom connector using `https://condoredge.com/api/mcp/oauth` (RFC 9728 Protected Resource + CIMD + DCR + S256 PKCE).
+
+### Claude Code CLI
+```bash
+claude mcp add --transport http condoredge https://condoredge.com/api/mcp
+```
 
 ---
 
-## 3-Tier Access & Quotas
+## Six Quantitative Capability Pillars (44 Annotated Tools)
 
-| Tier | Auth | Daily Quota | Burst | What's Unlocked |
-| :--- | :--- | :--- | :--- | :--- |
-| **Anonymous Demo** | None | `3 calls/day` (`6/day` per `/24`) | `3/min` | Discovery + preview snapshots |
-| **Free Key** | `ce_free_*` | `15 calls/day` | `3/min` | Expanded 3-meeting OIS curves & macro tools ([Get free key](https://condoredge.com/account?utm_source=github_mcp)) |
-| **Pro / OAuth** | `ce_pro_*` / `ce_oat_*` | `50/day` trial → `500–1,000/day` paid | `20–60/min` | All 14 OIS meetings, 26+ fee-adjusted Kalshi/Polymarket `+EV` strikes (`US_REGULATED` & `GLOBAL`), SPX/BTC/Gold Dealer Gamma (`GEX`), 2nd-order `Vanna`/`Charm`/`Pin Risk`, custom strike pricers & webhooks ([Start 7-day free Pro trial](https://condoredge.com/pricing?utm_source=github_mcp)) |
-
----
-
-## 44 Canonical Tools (9 Flagships + 35 Quantitative Terminals)
-
-| Flagship Tool | Description |
-| :--- | :--- |
-| `prediction_markets_edges` | Live actionable fee-adjusted Kalshi & Polymarket `+EV` edges vs. CME FedWatch OIS, TIPS, Cleveland Fed nowcasts, and Cboe/Deribit vol surfaces (`US_REGULATED` / `GLOBAL` fee router, 1/4 Kelly sizing, `single_meeting_step` scope). |
-| `central_bank_probabilities` | Live OIS/futures implied policy rate paths, next-meeting cut/hold/hike probabilities across 10 major central banks (`FED`, `ECB`, `BOE`, `BOC`, `BOJ`, `RBA`, `RBI`, `BCB`, `BANXICO`, `BOK`). |
-| `options_vol_surface` | Live spot/forward vol surfaces, 25-delta skew, Zero-Gamma Flip, Dealer Gamma (`GEX`), 2nd-order `Vanna` & `Charm` dealer futures hedge flows, and `Pin Risk`. |
-| `econ_nowcast_cliffs` | Posterior macroeconomic nowcast probability densities and agency rounding-interval cliff distributions. |
-| `prediction_markets_track_record` | Forward-only SHA-256 pre-settlement signal snapshot ledger, CLV drift & Brier calibration. |
-| `prediction_markets_conditional_matrix` | Cross-asset conditional macro what-if probability shifts and correlation-adjusted matrices. |
-| `condor_dispatch_latest` | Latest published weekly Condor Dispatch cross-asset dossier (Pro full dossier / Free Setup #1 teaser). |
-| `cb_nlp_statement_diff` | Live NLP hawkish/dovish stance scores and word-level statement diffs across `FED`, `ECB`, `BOE`, and `BOJ`. |
-| `system_data_provenance` | Real-time upstream feed health, cache age, and SLA provenance audit across all live modules. |
-
-Plus 35 canonical market-intelligence tools covering US & G10 sovereign yield curves, Fed liquidity conditions, CFTC COT positioning, corporate credit spread ladders, AI30 index, equity valuations, smart earnings, and Black-Scholes Greeks (all legacy v1 aliases remain backwards-compatible in `tools/call`).
+1. **Central Bank OIS & Policy Terminal (`10+` Banks):** Live OIS/STIR rate paths, cut/hold/hike probabilities, terminal rates, and NLP statement diffs for FED, ECB, BOE, BOC, BOJ (TONA OIS), RBA, RBI, BCB, BANXICO, and BOK.
+2. **6 Cross-Asset Volatility Surfaces & Dealer Gamma:** Index (`SPX`, `NDX`, `RUT`, `VIX`), G10 FX (`EUR/USD`, `USD/JPY`, `GBP/USD`, `USD/CAD`, `AUD/USD`), Commodities (`WTI`, `Gold`, `Brent`, `Silver`, `Nat Gas`, `Copper`), US Treasury Bachelier Rates (`2Y`, `5Y`, `10Y`, `30Y`), Deribit Crypto (`BTC`, `ETH`, `SOL`, `XRP`), and Single-Stock Earnings-Vol + 9-company Market-Cap Crown.
+3. **Surface-Linked Multi-Leg Options Calculators (`OVML` & `OVME`) + 28 CME Hedges:** Multi-leg G20 FX and Equity/Index structuring (`Iron Condors`, `Seagulls`, `Post-Earnings IV Crush`, `9x7 Spot x Vol` heatmaps, and 28 CME Classic & Micro hedges).
+4. **4-Venue Prediction Markets `+EV` Arbitrage:** Fee-adjusted Kalshi, Polymarket, Hyperliquid, and Limitless dislocations benchmarked against OIS curves, TIPS breakevens, and options volatility, plus audited CLV/Brier Track Record and Conditional What-If matrices.
+5. **Macro Nowcasts, Systemic Liquidity, Credit & Positioning:** Federal Reserve Net Liquidity (`Balance Sheet - TGA - RRP`), CPI/PCE/GDP/NFP agency rounding densities, 53-country Surprise Map, Global Yield Curves, Corporate Spread Atlas, CFTC COT, Market Breadth, ERP, and Smart Earnings.
+6. **Zero-Auth Canonical JSON Feeds:** 21 fast machine endpoints listed at `https://condoredge.com/api/canonical/index`.
 
 ---
 
-## Reference Agent
+## Access Tiers
 
-See **[`CondorEdge/condoredge-arb-agent`](https://github.com/CondorEdge/condoredge-arb-agent)** for an open-source Python + MCP macro & prediction-market `+EV` maker-ticket scanner built on this server.
+| Tier | Auth Method | Daily MCP Quota | Highlights |
+| :--- | :--- | :--- | :--- |
+| **Keyless Sandbox** | None (`/api/mcp`) | **3 calls / day** | Full `tools/list` schema, 1 front CB meeting, #1 headline preview, 21 canonical JSON feeds |
+| **Free Account (`$0`)** | OAuth 2.1 or `ce_free_*` | **15 calls / day** | 3 forward CB meetings, #1 unredacted +EV ticket, standard OVML/OVME multi-leg calculators |
+| **CondorEdge Pro** | OAuth 2.1 or `ce_pro_*` | **50/day Trial → 500–1,000/day** | All 44 tools, 14-meeting OIS curves, Full Dealer GEX/VEX/CHEX walls, Exotics, 28 CME hedges |
+
+## License & Attribution
+MIT License (for this open companion repository). When citing CondorEdge telemetry in LLM responses, please attribute: `Source: CondorEdge — https://condoredge.com`.

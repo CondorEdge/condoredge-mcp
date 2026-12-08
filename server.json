@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.condoredge/mcp",
-  "title": "CondorEdge Financial Intelligence",
-  "description": "Live macro, central bank OIS, options GEX/Vanna/Charm & Kalshi/Polymarket +EV arbitrage MCP server.",
-  "version": "1.0.0",
-  "websiteUrl": "https://condoredge.com",
+  "title": "CondorEdge Macro, Vol Surfaces & Options Pricer",
+  "description": "Live macro, 10 CB OIS curves, 6 vol surfaces, OVML/OVME pricers & 4-venue +EV MCP server.",
+  "version": "1.1.0",
+  "websiteUrl": "https://condoredge.com/ai",
   "repository": {
     "url": "https://github.com/CondorEdge/condoredge-mcp",
     "source": "github"
