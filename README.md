@@ -41,12 +41,12 @@ claude mcp add --transport http condoredge https://condoredge.com/api/mcp
 
 ---
 
-## Six Quantitative Capability Pillars (44 Annotated Tools)
+## Six Quantitative Capability Pillars (45 Annotated Tools)
 
 1. **Central Bank OIS & Policy Terminal (`10+` Banks):** Live OIS/STIR rate paths, cut/hold/hike probabilities, terminal rates, and NLP statement diffs for FED, ECB, BOE, BOC, BOJ (TONA OIS), RBA, RBI, BCB, BANXICO, and BOK.
 2. **6 Cross-Asset Volatility Surfaces & Dealer Gamma:** Index (`SPX`, `NDX`, `RUT`, `VIX`), G10 FX (`EUR/USD`, `USD/JPY`, `GBP/USD`, `USD/CAD`, `AUD/USD`), Commodities (`WTI`, `Gold`, `Brent`, `Silver`, `Nat Gas`, `Copper`), US Treasury Bachelier Rates (`2Y`, `5Y`, `10Y`, `30Y`), Deribit Crypto (`BTC`, `ETH`, `SOL`, `XRP`), and Single-Stock Earnings-Vol + 9-company Market-Cap Crown.
 3. **Surface-Linked Multi-Leg Options Calculators (`OVML` & `OVME`) + 28 CME Hedges:** Multi-leg G20 FX and Equity/Index structuring (`Iron Condors`, `Seagulls`, `Post-Earnings IV Crush`, `9x7 Spot x Vol` heatmaps, and 28 CME Classic & Micro hedges).
-4. **4-Venue Prediction Markets `+EV` Arbitrage:** Fee-adjusted Kalshi, Polymarket, Hyperliquid, and Limitless dislocations benchmarked against OIS curves, TIPS breakevens, and options volatility, plus audited CLV/Brier Track Record and Conditional What-If matrices.
+4. **4-Venue Prediction Markets Search & `+EV` Arbitrage:** Keyword/theme search (`search_prediction_markets`) and fee-adjusted Kalshi, Polymarket, Hyperliquid, and Limitless dislocations (`prediction_markets_edges`) benchmarked against OIS curves, TIPS breakevens, and options volatility, plus audited CLV/Brier Track Record and Conditional What-If matrices.
 5. **Macro Nowcasts, Systemic Liquidity, Credit & Positioning:** Federal Reserve Net Liquidity (`Balance Sheet - TGA - RRP`), CPI/PCE/GDP/NFP agency rounding densities, 53-country Surprise Map, Global Yield Curves, Corporate Spread Atlas, CFTC COT, Market Breadth, ERP, and Smart Earnings.
 6. **Zero-Auth Canonical JSON Feeds:** 21 fast machine endpoints listed at `https://condoredge.com/api/canonical/index`.
 
@@ -58,7 +58,7 @@ claude mcp add --transport http condoredge https://condoredge.com/api/mcp
 | :--- | :--- | :--- | :--- |
 | **Keyless Sandbox** | None (`/api/mcp`) | **3 calls / day** | Full `tools/list` schema, 1 front CB meeting, #1 headline preview, 21 canonical JSON feeds |
 | **Free Account (`$0`)** | OAuth 2.1 or `ce_free_*` | **15 calls / day** | 3 forward CB meetings, #1 unredacted +EV ticket, standard OVML/OVME multi-leg calculators |
-| **CondorEdge Pro** | OAuth 2.1 or `ce_pro_*` | **50/day Trial → 500–1,000/day** | All 44 tools, 14-meeting OIS curves, Full Dealer GEX/VEX/CHEX walls, Exotics, 28 CME hedges |
+| **CondorEdge Pro** | OAuth 2.1 or `ce_pro_*` | **50/day Trial → 500–1,000/day** | All 45 tools, 14-meeting OIS curves, Full Dealer GEX/VEX/CHEX walls, Exotics, 28 CME hedges |
 
 ## License & Attribution
 MIT License (for this open companion repository). When citing CondorEdge telemetry in LLM responses, please attribute: `Source: CondorEdge — https://condoredge.com`.
