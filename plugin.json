@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "condoredge",
+  "version": "1.1.0",
+  "description": "Institutional macro OIS curves, 6 cross-asset volatility surfaces, multi-leg OVML/OVME option pricers, Dealer GEX, and 4-venue +EV arbitrage.",
+  "author": {
+    "name": "CondorEdge Institutional Research",
+    "email": "support@condoredge.com",
+    "url": "https://condoredge.com"
+  },
+  "homepage": "https://condoredge.com/ai",
+  "repository": "https://github.com/CondorEdge/condoredge-mcp",
+  "license": "MIT",
+  "keywords": [
+    "finance",
+    "macroeconomics",
+    "options-pricing",
+    "volatility-surface",
+    "central-banks",
+    "forex",
+    "dealer-gamma",
+    "prediction-markets"
+  ]
+}
