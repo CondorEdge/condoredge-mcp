@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.condoredge/mcp",
-  "title": "CondorEdge Macro, Vol Surfaces & Options Pricer",
-  "description": "Live macro, 10 CB OIS curves, 6 vol surfaces, OVML/OVME pricers & 4-venue +EV MCP server.",
-  "version": "1.1.0",
-  "websiteUrl": "https://condoredge.com/ai",
+  "title": "CondorEdge Institutional Options, Macro & Advisor Risk",
+  "description": "Options gamma walls, vol skew, 10 central banks, SPX box loans, 27k N-PORT funds & OCC order drafts",
+  "version": "1.4.1",
+  "websiteUrl": "https://condoredge.com/mcp",
   "repository": {
     "url": "https://github.com/CondorEdge/condoredge-mcp",
     "source": "github"
@@ -13,10 +13,6 @@
     {
       "type": "streamable-http",
       "url": "https://condoredge.com/api/mcp"
-    },
-    {
-      "type": "streamable-http",
-      "url": "https://condoredge.com/api/mcp/oauth"
     }
   ]
 }

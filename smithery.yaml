@@ -1,0 +1,10 @@
+type: http
+url: https://condoredge.com/api/mcp
+configSchema:
+  type: object
+  properties:
+    apiKey:
+      type: string
+      title: CondorEdge API Key (Optional)
+      description: Optional Bearer key (ce_free_*, ce_pro_*, ce_desk_*) for higher daily quotas. Leave blank for the keyless anonymous tier (3 calls/day).
+  required: []
