@@ -2,13 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.condoredge/mcp",
   "title": "CondorEdge Institutional Options, Macro & Advisor Risk",
-  "description": "Options gamma walls, vol skew, 10 central banks, SPX box loans, 27k N-PORT funds & OCC order drafts",
-  "version": "1.4.1",
+  "description": "69 real-time institutional tools across 10 central banks, 6 vol surfaces, OVML/OVME, Cboe COR1M disp",
+  "version": "1.5.0",
   "websiteUrl": "https://condoredge.com/mcp",
-  "repository": {
-    "url": "https://github.com/CondorEdge/condoredge-mcp",
-    "source": "github"
-  },
   "remotes": [
     {
       "type": "streamable-http",

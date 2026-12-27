@@ -1,9 +1,1386 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "condoredge": {
-      "type": "streamable-http",
-      "url": "https://condoredge.com/api/mcp"
+      "name": "CondorEdge Financial Intelligence",
+      "registry_id": "com.condoredge/mcp",
+      "maintainer": "CondorEdge Institutional Research",
+      "description": "69 real-time financial intelligence tools: 10 central bank OIS/futures curves, Implied Correlation & Mag-7 Dispersion Radar, FX Carry-to-Vol Matrix, Systematic CTA Positioning, 6 cross-asset options volatility surfaces (SPX, FX, Commodities, Treasury Rates, Crypto, Earnings-Vol), Yang-Zhang Cheap Vol Radar, OVML/OVME multi-leg structuring & 28 CME hedges, macro nowcasts, and 4-venue prediction market search & +EV edges.",
+      "url": "https://condoredge.com/api/mcp",
+      "transport": "streamable-http",
+      "authentication": {
+        "required": false,
+        "type": "optional-oauth2-or-bearer",
+        "publicTools": true,
+        "free_tier_daily_calls": 15,
+        "anonymous_demo_daily_calls": 3,
+        "primary_public_endpoint": "https://condoredge.com/api/mcp"
+      },
+      "oauth_url": "https://condoredge.com/api/mcp/oauth",
+      "oauth": {
+        "required": false,
+        "optional": true,
+        "spec": "2026-07-28",
+        "pkce": [
+          "S256"
+        ],
+        "cimd": true,
+        "dcr": true,
+        "protected_resource_metadata": "https://condoredge.com/.well-known/oauth-protected-resource/api/mcp/oauth",
+        "authorization_server_metadata": "https://condoredge.com/.well-known/oauth-authorization-server/api/mcp/oauth"
+      },
+      "tool_count": 69,
+      "protocolVersion": "2026-07-28",
+      "supportedProtocolVersions": [
+        "2026-07-28",
+        "2025-11-25"
+      ],
+      "discovery_url": "https://condoredge.com/.well-known/mcp.json",
+      "server_card_url": "https://condoredge.com/.well-known/mcp/server-card.json",
+      "canonical_index_url": "https://condoredge.com/api/canonical/index",
+      "llms_txt": "https://condoredge.com/llms.txt",
+      "llms_full_txt": "https://condoredge.com/llms-full.txt",
+      "ai_txt": "https://condoredge.com/ai.txt",
+      "documentation_url": "https://condoredge.com/ai",
+      "setup_url": "https://condoredge.com/mcp",
+      "pricing_url": "https://condoredge.com/pricing",
+      "ovml_calculator_url": "https://condoredge.com/fx-dashboard/options-calculator",
+      "ovme_calculator_url": "https://condoredge.com/stocks/options-calculator",
+      "github": "https://github.com/CondorEdge/condoredge-mcp",
+      "glama": "https://glama.ai/mcp/connectors/com.condoredge/mcp",
+      "access_tiers": {
+        "anon_demo": {
+          "daily_calls": 3,
+          "auth": "none",
+          "endpoint": "https://condoredge.com/api/mcp"
+        },
+        "free_account": {
+          "daily_calls": 15,
+          "auth": "OAuth 2.1 or ce_free_* Bearer key",
+          "endpoint": "https://condoredge.com/api/mcp/oauth"
+        },
+        "pro_trial": {
+          "daily_calls": 50,
+          "trial_days": 7,
+          "price_today_usd": 0
+        },
+        "pro_monthly": {
+          "daily_calls": 1000,
+          "price_usd": 39,
+          "key_prefix": "ce_pro_"
+        },
+        "pro_quarterly": {
+          "daily_calls": 1000,
+          "price_usd": 89,
+          "effective_monthly_usd": 29.67,
+          "key_prefix": "ce_pro_"
+        },
+        "pro_annual": {
+          "daily_calls": 1000,
+          "price_usd": 299,
+          "key_prefix": "ce_pro_"
+        },
+        "desk_monthly": {
+          "daily_calls": 5000,
+          "price_usd": 249,
+          "key_prefix": "ce_desk_",
+          "stripe_price_id": "price_1UpammELikxbeerWMeT7lb0r"
+        },
+        "desk_annual": {
+          "daily_calls": 5000,
+          "price_usd": 2390,
+          "effective_monthly_usd": 199.17,
+          "key_prefix": "ce_desk_",
+          "stripe_price_id": "price_1UpamnELikxbeerWPwcAcsaS"
+        }
+      },
+      "tools": [
+        {
+          "name": "triage_advisor_book",
+          "description": "Multi-household Monday Book Triage Desk: urgent overlay/box rolls, macro tail & CTA drift, and tax-wrapper / fee-leak opportunities (`RRSP` Art. XXI, `HoldCo` AAII, `T1135`, >25 bps MER).",
+          "parameters": {}
+        },
+        {
+          "name": "solve_agentic_overlay_roll",
+          "description": "Deterministic Up-and-Out Net-Credit Overlay Roll Solver (`33–62 DTE`, IRC §1092(c)(4) QCC-aware): 3 ranked roll candidates, exact 21-char OCC symbols, Thinkorswim DIAGONAL/CUSTOM strings, IBKR BAG combo tickets, and human-confirmed Brokerage MCP draft payloads.",
+          "parameters": {
+            "symbol": {
+              "type": "string",
+              "default": "NVDA"
+            },
+            "strategy_type": {
+              "type": "string",
+              "enum": [
+                "covered_call",
+                "protective_collar"
+              ],
+              "default": "covered_call"
+            },
+            "current_short_call_strike": {
+              "type": "number"
+            },
+            "current_expiry": {
+              "type": "string"
+            },
+            "contracts": {
+              "type": "integer",
+              "default": 1
+            },
+            "current_put_strike": {
+              "type": "number"
+            },
+            "min_next_dte": {
+              "type": "integer",
+              "default": 33
+            },
+            "target_broker": {
+              "type": "string",
+              "default": "schwab_tos"
+            }
+          }
+        },
+        {
+          "name": "structure_agentic_options_order",
+          "description": "Agentic Risk & Options MCP Desk tool: builds ranked defined-risk options candidates with exact 21-char OCC symbols, Greeks, fee-adjusted model_net_ev_usd, tos_order_string, Robinhood ETF-proxy substitution, and human-confirmed broker_mcp_draft_payload.",
+          "parameters": {
+            "symbol": {
+              "type": "string",
+              "default": "SPY"
+            },
+            "bias": {
+              "type": "string",
+              "enum": [
+                "bullish",
+                "bearish",
+                "neutral_pin",
+                "vol_expansion"
+              ],
+              "default": "bullish"
+            },
+            "dte_bucket": {
+              "type": "string",
+              "enum": [
+                "0dte_2d",
+                "7d_14d",
+                "30d_45d"
+              ],
+              "default": "7d_14d"
+            },
+            "max_risk_usd": {
+              "type": "number",
+              "default": 1000.0
+            },
+            "target_broker_mcp": {
+              "type": "string",
+              "enum": [
+                "ibkr_mcp",
+                "robinhood_mcp",
+                "public_mcp",
+                "schwab_tos"
+              ],
+              "default": "ibkr_mcp"
+            }
+          }
+        },
+        {
+          "name": "evaluate_agentic_book_risk",
+          "description": "Agentic Risk & Options MCP Desk tool: aggregates net dollar Greeks, live Call Wall / Put Floor / Zero-Gamma Flip distances, CTA sell-trigger distance, 27,010-fund N-PORT AI-30 concentration, 30D Cornish-Fisher 95%/99% Skew Tail VaR, and DTE<=7 / short-call delta>=0.70 roll flags (Pro up to 10 positions; Desk/Admin up to 250).",
+          "parameters": {
+            "positions": {
+              "type": "array"
+            },
+            "base_currency": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "CAD"
+              ],
+              "default": "USD"
+            }
+          }
+        },
+        {
+          "name": "scan_agentic_dislocations",
+          "description": "Agentic Risk & Options MCP Desk tool: unified programmatic snapshot of cross-asset vol-skew extremes, gamma-wall pin setups, OIS vs. Polymarket Global/Polymarket US (CFTC)/Hyperliquid/Limitless +EV dislocations, and SPX box-spread implied borrowing APR vs. SOFR OIS with machine-typed OrderIntent metadata.",
+          "parameters": {
+            "limit": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        },
+        {
+          "name": "search_prediction_markets",
+          "description": "Fast read-only keyword, ticker, event, and theme search across live Polymarket Global, Polymarket US (CFTC), Hyperliquid, and Limitless contracts vs. institutional OIS & options fair value with synonym expansion, #1 Free Showcase +EV unlock, Pro quant benchmarks & $10k CME micro hedges, and zero-match sector fallbacks.",
+          "parameters": {
+            "query": {
+              "type": "string"
+            },
+            "venue": {
+              "type": "string",
+              "enum": [
+                "all",
+                "polymarket",
+                "polymarket_us",
+                "hyperliquid",
+                "limitless"
+              ],
+              "default": "all"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "all",
+                "central_banks",
+                "macro_econ",
+                "equities_tech",
+                "crypto",
+                "fx",
+                "commodities",
+                "rates"
+              ],
+              "default": "all"
+            },
+            "only_dislocations": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        },
+        {
+          "name": "prediction_markets_edges",
+          "description": "Live fee-adjusted Polymarket Global, Polymarket US (CFTC), Hyperliquid, and Limitless +EV prediction market edges vs. CME FedWatch OIS, TIPS, Cleveland Fed nowcasts, and Cboe/Deribit volatility surfaces.",
+          "parameters": {
+            "jurisdiction": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "US_REGULATED",
+                "GLOBAL"
+              ],
+              "default": "ALL"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "RATES",
+                "INFLATION",
+                "EQUITIES",
+                "FX",
+                "CRYPTO",
+                "COMMODITIES"
+              ],
+              "default": "ALL"
+            },
+            "min_edge_pct": {
+              "type": "number",
+              "default": 1.5
+            },
+            "limit": {
+              "type": "integer",
+              "default": 15
+            }
+          }
+        },
+        {
+          "name": "options_vol_surface",
+          "description": "Live 6-hub cross-asset options volatility surfaces (Index SPX/NDX/RUT/VIX, G10 FX, Commodities CL/GC/BZ/SI/NG/HG, US Treasury Bachelier Rates 2Y/5Y/10Y/30Y, Deribit Crypto BTC/ETH/SOL/XRP, and Single-Stock Earnings-Vol & Market-Cap Crown) feeding OVML FX & OVME Equity multi-leg structuring, Dealer GEX/VEX/CHEX, Zero-Gamma Flip, and 28 CME Classic & Micro hedges.",
+          "parameters": {
+            "asset_class": {
+              "type": "string",
+              "enum": [
+                "index",
+                "rates",
+                "fx",
+                "crypto",
+                "commodities",
+                "earnings_vol"
+              ],
+              "default": "index"
+            },
+            "symbol": {
+              "type": "string",
+              "default": "SPX"
+            }
+          }
+        },
+        {
+          "name": "get_cheap_vol_scanner",
+          "description": "Cross-asset Yang-Zhang (2000) 30D Realized Volatility vs. 30D Implied Volatility radar across ~24 Commodities, Index 0DTE, G10 FX, Crypto & Weekly Earnings assets. Unlocks top 3 showcase setups free.",
+          "parameters": {
+            "asset_class": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "COMMODITIES",
+                "INDICES",
+                "FX",
+                "CRYPTO",
+                "EARNINGS"
+              ],
+              "default": "ALL"
+            },
+            "regime": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "CHEAP_VOL",
+                "RICH_VOL",
+                "EVENT_SWING",
+                "FAIR_VOL"
+              ],
+              "default": "ALL"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 24
+            }
+          }
+        },
+        {
+          "name": "get_stock_options_gamma_walls",
+          "description": "Single-stock and mega-ETF options volatility, 1D/7D expected ranges, 30D Yang-Zhang RV vs IV, 25-delta skew, Put/Call OI, and dealer gamma regimes across 14 tickers (NVDA, TSLA, AAPL, MSFT, META, AMZN, AMD, COIN, MSTR, SPY, QQQ, IWM, TLT, IBIT).",
+          "parameters": {
+            "ticker": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        },
+        {
+          "name": "get_vix_term_structure_and_regime",
+          "description": "Live CBOE VIX cash curve (VIX1D..VIX6M, VVIX, SKEW), 252D empirical percentiles, monthly CFE VX futures (M1-M6, excluding weeklies), CM30 contango roll, 4-state crash regime, and VXX/UVIX/SVIX carry.",
+          "parameters": {}
+        },
+        {
+          "name": "get_cta_positioning_and_triggers",
+          "description": "Live Systematic CTA (Commodity Trading Advisor / Managed-Futures) EWMAC trend positioning (-100..+100), Yang-Zhang vol-target leverage, FX stances, 5-day asymmetric flow matrix, and dealer gamma confluence across 14 assets.",
+          "parameters": {
+            "symbol": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        },
+        {
+          "name": "get_fx_carry_to_vol_matrix",
+          "description": "Live G10 + EM FX Carry-to-Vol Sharpe & 4-Factor Unwind Crash Risk Matrix across 10 USD-funded and 6 JPY-funded pairs combining 10 CB OIS forward curves, FX IV/25D skew, Yang-Zhang RV, and CTA crowding.",
+          "parameters": {
+            "funding_ccy": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "JPY",
+                "ALL"
+              ],
+              "default": "USD"
+            },
+            "pair": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        },
+        {
+          "name": "get_implied_correlation_dispersion",
+          "description": "Live Cboe COR1M (Top-50 SPX / Top-30 NDX, 30D 0.50Δ ATM) implied vs. realized correlation, dispersion vol spread, beta-stripped idiosyncratic IV/RV across 9 leading US stocks, and 9x9 pairwise realized correlation matrix.",
+          "parameters": {
+            "benchmark": {
+              "type": "string",
+              "enum": [
+                "NDX",
+                "SPX",
+                "ALL"
+              ],
+              "default": "NDX"
+            }
+          }
+        },
+        {
+          "name": "list_broker_profiles",
+          "description": "List CondorEdge's 7 retail broker execution profiles (Schwab/TOS, Robinhood, Public.com, tastytrade, Alpaca/Tradier, Fidelity/E*TRADE, IBKR) with commissions, ETF-proxy rules, and MCP routing.",
+          "parameters": {}
+        },
+        {
+          "name": "analyze_portfolio_macro_xray",
+          "description": "Fast cached zero-PII portfolio macro X-ray powered by 27,010 SEC Form N-PORT/RR1 funds and 15Y Total-Return Dual-Regime Factor Engine: AI-30 overlap, hydrated ER bps, 6 crisis replays, and 5-path insider hedges.",
+          "parameters": {
+            "preset_id": {
+              "type": "string",
+              "enum": [
+                "us_tech_exec_rollover",
+                "ca_cross_border_rrsp_holdco"
+              ]
+            },
+            "base_currency": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "CAD"
+              ],
+              "default": "USD"
+            },
+            "max_issuer_weight_pct": {
+              "type": "number",
+              "default": 15.0
+            }
+          }
+        },
+        {
+          "name": "price_spx_box_spread_loan",
+          "description": "European SPX/XSP short box-spread synthetic loan pricer vs. 7.5% SBLOC / 8.5% HELOC with IRC §1256 60/40 after-tax borrowing rate, Reg-T vs. Portfolio Margin DD_max, and atomic 4-leg combo tickets.",
+          "parameters": {
+            "loan_amount_usd": {
+              "type": "number",
+              "default": 500000.0
+            },
+            "portfolio_collateral_usd": {
+              "type": "number",
+              "default": 1450000.0
+            },
+            "target_dte": {
+              "type": "integer",
+              "default": 180
+            },
+            "root": {
+              "type": "string",
+              "enum": [
+                "SPX",
+                "XSP"
+              ],
+              "default": "SPX"
+            },
+            "margin_regime": {
+              "type": "string",
+              "enum": [
+                "reg_t",
+                "portfolio_margin"
+              ],
+              "default": "reg_t"
+            }
+          }
+        },
+        {
+          "name": "analyze_advisor_portfolio_proposal",
+          "description": "Zero-PII Advisor Studio v2 portfolio diagnostic: ETF look-through overlap, SEC Rule 206(4)-1 / NI 31-103 net-of-fee math, 2026 US/CA tax wrappers (RRSP Art. XXI, T1135, CCPC AAII SBD grind), live options-skew/CTA/credit/USD-CAD stress, and tax-aware Call-Wall QCC & Collar overlays.",
+          "parameters": {
+            "preset_id": {
+              "type": "string",
+              "enum": [
+                "us_tech_exec_rollover",
+                "ca_cross_border_rrsp_holdco"
+              ]
+            },
+            "base_currency": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "CAD"
+              ],
+              "default": "USD"
+            },
+            "advisor_fee_bps": {
+              "type": "number",
+              "default": 100.0
+            },
+            "compliance_mode": {
+              "type": "string",
+              "enum": [
+                "forward_risk_only",
+                "include_hypothetical_illustrations"
+              ],
+              "default": "forward_risk_only"
+            }
+          }
+        },
+        {
+          "name": "optimize_trade_expression",
+          "description": "Broker-neutral cross-venue view-to-expression optimizer ranking defined-risk options spreads, live Polymarket Global/Polymarket US (CFTC)/Hyperliquid/Limitless event contracts, and ETF/micro-futures brackets by Net EV per $1 of Max Risk.",
+          "parameters": {
+            "symbol_or_catalyst": {
+              "type": "string",
+              "default": "SPY"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "bullish",
+                "bearish",
+                "neutral_pin",
+                "vol_expansion"
+              ],
+              "default": "bullish"
+            },
+            "horizon": {
+              "type": "string",
+              "enum": [
+                "0dte_2d",
+                "1w",
+                "2w_1m"
+              ],
+              "default": "1w"
+            },
+            "max_risk_usd": {
+              "type": "number",
+              "default": 500.0
+            },
+            "broker_profile": {
+              "type": "string",
+              "default": "schwab_tos"
+            }
+          }
+        },
+        {
+          "name": "central_bank_probabilities",
+          "description": "Live OIS/futures implied policy rate path, meeting cut/hold/hike probabilities, terminal rate, and committee NLP stance scores for FED, ECB, BOE, BOC, BOJ, RBA, RBI, BCB, BANXICO, BOK.",
+          "parameters": {
+            "bank": {
+              "type": "string",
+              "enum": [
+                "FED",
+                "ECB",
+                "BOE",
+                "BOC",
+                "BOJ",
+                "RBA",
+                "RBI",
+                "BCB",
+                "BANXICO",
+                "BOK"
+              ],
+              "default": "FED"
+            },
+            "meetings_limit": {
+              "type": "integer",
+              "default": 6
+            }
+          }
+        },
+        {
+          "name": "econ_nowcast_cliffs",
+          "description": "Live macroeconomic posterior nowcast probability densities, BLS/BEA agency rounding-interval boundaries, modal print buckets, and Polymarket Global/Polymarket US (CFTC)/Hyperliquid/Limitless dislocations.",
+          "parameters": {
+            "series": {
+              "type": "string",
+              "default": "CORE_PCE_MOM"
+            },
+            "country": {
+              "type": "string",
+              "default": "US"
+            }
+          }
+        },
+        {
+          "name": "prediction_markets_conditional_matrix",
+          "description": "Cross-asset Conditional Macro What-If repricing ladders and Fréchet-bounded multi-leg combo +EV baskets across Rates, Inflation, FX, Equities, Commodities, and Crypto.",
+          "parameters": {
+            "scenario_id": {
+              "type": "string"
+            },
+            "scenario_index": {
+              "type": "integer"
+            }
+          }
+        },
+        {
+          "name": "prediction_markets_track_record",
+          "description": "Forward-only SHA-256 pre-settlement signal snapshot ledger, Closing Line Value (CLV), out-of-sample Brier Score, 10-bin calibration audit, and 1/4-Kelly ROI.",
+          "parameters": {
+            "category": {
+              "type": "string",
+              "default": "ALL"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        },
+        {
+          "name": "condor_dispatch_latest",
+          "description": "Latest published weekly Condor Dispatch cross-asset dossier covering Central Bank OIS shifts, Pre-Globex Dealer Gamma GEX, Macro Playbook, and Top +EV tickets.",
+          "parameters": {}
+        },
+        {
+          "name": "cb_nlp_statement_diff",
+          "description": "Live NLP hawkish/dovish stance scores and git-style word-level policy statement diffs comparing current vs. prior official releases across FED, ECB, BOE, and BOJ.",
+          "parameters": {
+            "bank": {
+              "type": "string",
+              "enum": [
+                "FED",
+                "ECB",
+                "BOE",
+                "BOJ"
+              ],
+              "default": "FED"
+            }
+          }
+        },
+        {
+          "name": "system_data_provenance",
+          "description": "Real-time upstream feed health, cache age in minutes, SLA status, and provenance metadata across 10 central bank curves, econ nowcasts, options surfaces, and prediction market orderbooks.",
+          "parameters": {}
+        }
+      ]
     }
+  },
+  "name": "CondorEdge Financial Intelligence",
+  "registry_id": "com.condoredge/mcp",
+  "maintainer": "CondorEdge Institutional Research",
+  "description": "69 real-time financial intelligence tools over Streamable HTTP and optional 1-Click OAuth 2.1: 10 central banks, Implied Correlation & Mag-7 Dispersion Radar, FX Carry-to-Vol Matrix, 7 cross-asset options volatility & gamma wall surfaces, Yang-Zhang Cheap Vol Radar, VIX Term Structure CM30 Hub, Systematic CTA Positioning & Gamma Confluence, OVML/OVME calculators, macro nowcasts, and 4-venue prediction market search & +EV arbitrage.",
+  "homepage": "https://condoredge.com",
+  "documentation_url": "https://condoredge.com/ai",
+  "setup_url": "https://condoredge.com/mcp",
+  "canonical_index_url": "https://condoredge.com/api/canonical/index",
+  "llms_txt": "https://condoredge.com/llms.txt",
+  "llms_full_txt": "https://condoredge.com/llms-full.txt",
+  "ai_txt": "https://condoredge.com/ai.txt",
+  "pricing_url": "https://condoredge.com/pricing",
+  "mcp_server_url": "https://condoredge.com/api/mcp",
+  "authentication": {
+    "required": false,
+    "type": "optional-oauth2-or-bearer",
+    "publicTools": true,
+    "free_tier_daily_calls": 15,
+    "anonymous_demo_daily_calls": 3,
+    "primary_public_endpoint": "https://condoredge.com/api/mcp"
+  },
+  "oauth_url": "https://condoredge.com/api/mcp/oauth",
+  "oauth": {
+    "required": false,
+    "optional": true,
+    "spec": "2026-07-28",
+    "pkce": [
+      "S256"
+    ],
+    "cimd": true,
+    "dcr": true,
+    "protected_resource_metadata": "https://condoredge.com/.well-known/oauth-protected-resource/api/mcp/oauth",
+    "authorization_server_metadata": "https://condoredge.com/.well-known/oauth-authorization-server/api/mcp/oauth"
+  },
+  "version": "1.5.0",
+  "server_card_url": "https://condoredge.com/.well-known/mcp/server-card.json",
+  "transport": "streamable-http",
+  "protocol_versions": [
+    "2026-07-28",
+    "2025-11-25"
+  ],
+  "tool_count": 69,
+  "access_tiers": {
+    "anon_demo": {
+      "daily_calls": 3,
+      "auth": "none",
+      "endpoint": "https://condoredge.com/api/mcp"
+    },
+    "free_account": {
+      "daily_calls": 15,
+      "auth": "OAuth 2.1 or ce_free_* Bearer key",
+      "endpoint": "https://condoredge.com/api/mcp/oauth"
+    },
+    "pro_trial": {
+      "daily_calls": 50,
+      "trial_days": 7,
+      "price_today_usd": 0
+    },
+    "pro_monthly": {
+      "daily_calls": 1000,
+      "price_usd": 39,
+      "key_prefix": "ce_pro_"
+    },
+    "pro_quarterly": {
+      "daily_calls": 1000,
+      "price_usd": 89,
+      "effective_monthly_usd": 29.67,
+      "key_prefix": "ce_pro_"
+    },
+    "pro_annual": {
+      "daily_calls": 1000,
+      "price_usd": 299,
+      "key_prefix": "ce_pro_"
+    },
+    "desk_monthly": {
+      "daily_calls": 5000,
+      "price_usd": 249,
+      "key_prefix": "ce_desk_",
+      "stripe_price_id": "price_1UpammELikxbeerWMeT7lb0r"
+    },
+    "desk_annual": {
+      "daily_calls": 5000,
+      "price_usd": 2390,
+      "effective_monthly_usd": 199.17,
+      "key_prefix": "ce_desk_",
+      "stripe_price_id": "price_1UpamnELikxbeerWPwcAcsaS"
+    }
+  },
+  "tool_categories": {
+    "flagship_quant_prediction_markets": [
+      "structure_agentic_options_order",
+      "evaluate_agentic_book_risk",
+      "scan_agentic_dislocations",
+      "solve_agentic_overlay_roll",
+      "price_spx_box_spread_loan",
+      "triage_advisor_book",
+      "price_ovml_fx_multileg",
+      "price_ovme_equity_multileg",
+      "search_prediction_markets",
+      "prediction_markets_edges",
+      "options_vol_surface",
+      "get_cheap_vol_scanner",
+      "get_stock_options_gamma_walls",
+      "get_vix_term_structure_and_regime",
+      "get_cta_positioning_and_triggers",
+      "get_fx_carry_to_vol_matrix",
+      "get_fx_valuation_and_global_carry",
+      "get_implied_correlation_dispersion",
+      "list_broker_profiles",
+      "optimize_trade_expression",
+      "analyze_advisor_portfolio_proposal",
+      "central_bank_probabilities",
+      "econ_nowcast_cliffs",
+      "get_growth_nowcast",
+      "prediction_markets_conditional_matrix",
+      "prediction_markets_track_record",
+      "condor_dispatch_latest",
+      "cb_nlp_statement_diff",
+      "system_data_provenance"
+    ],
+    "central_banks_yields_fx": [
+      "get_global_central_banks",
+      "get_yield_curve",
+      "get_global_yields",
+      "get_forex_rates",
+      "get_breakeven_inflation",
+      "simulate_rate_shock"
+    ],
+    "macro_liquidity_credit": [
+      "get_signal_engine",
+      "get_macro_regime",
+      "get_market_wrap",
+      "get_live_market_tape",
+      "get_liquidity_conditions",
+      "get_systemic_liquidity_and_credit_stress",
+      "get_economic_calendar",
+      "get_econ_indicators",
+      "get_global_surprise_map",
+      "get_correlation_matrix",
+      "get_rating_spread_ladder",
+      "get_corporate_spread_atlas",
+      "get_yen_carry_dashboard",
+      "get_strait_of_hormuz_risk"
+    ],
+    "equities_options_volatility": [
+      "get_volatility_dashboard",
+      "calculate_options_greeks",
+      "get_equity_risk_premium",
+      "get_us_stocks_valuations",
+      "get_stock_valuation",
+      "get_market_breadth",
+      "get_smart_earnings",
+      "get_corporate_insider_and_allocations",
+      "get_short_interest",
+      "get_etf_intelligence",
+      "get_halo_stocks",
+      "get_index_heatmap",
+      "get_ai_index"
+    ],
+    "commodities_futures_crypto_utilities": [
+      "get_commodity_dashboard",
+      "get_futures_positioning",
+      "get_futures_risk_dashboard",
+      "get_crypto_dashboard",
+      "get_condoredge_info",
+      "suggest_unsupported_data_tool"
+    ]
+  },
+  "tools": [
+    {
+      "name": "triage_advisor_book",
+      "description": "Multi-household Monday Book Triage Desk: urgent overlay/box rolls, macro tail & CTA drift, and tax-wrapper / fee-leak opportunities (`RRSP` Art. XXI, `HoldCo` AAII, `T1135`, >25 bps MER).",
+      "parameters": {}
+    },
+    {
+      "name": "solve_agentic_overlay_roll",
+      "description": "Deterministic Up-and-Out Net-Credit Overlay Roll Solver (`33–62 DTE`, IRC §1092(c)(4) QCC-aware): 3 ranked roll candidates, exact 21-char OCC symbols, Thinkorswim DIAGONAL/CUSTOM strings, IBKR BAG combo tickets, and human-confirmed Brokerage MCP draft payloads.",
+      "parameters": {
+        "symbol": {
+          "type": "string",
+          "default": "NVDA"
+        },
+        "strategy_type": {
+          "type": "string",
+          "enum": [
+            "covered_call",
+            "protective_collar"
+          ],
+          "default": "covered_call"
+        },
+        "current_short_call_strike": {
+          "type": "number"
+        },
+        "current_expiry": {
+          "type": "string"
+        },
+        "contracts": {
+          "type": "integer",
+          "default": 1
+        },
+        "current_put_strike": {
+          "type": "number"
+        },
+        "min_next_dte": {
+          "type": "integer",
+          "default": 33
+        },
+        "target_broker": {
+          "type": "string",
+          "default": "schwab_tos"
+        }
+      }
+    },
+    {
+      "name": "structure_agentic_options_order",
+      "description": "Agentic Risk & Options MCP Desk tool: builds ranked defined-risk options candidates with exact 21-char OCC symbols, Greeks, fee-adjusted model_net_ev_usd, tos_order_string, Robinhood ETF-proxy substitution, and human-confirmed broker_mcp_draft_payload.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/v1/quant/structure-order",
+      "parameters": {
+        "symbol": {
+          "type": "string",
+          "default": "SPY"
+        },
+        "bias": {
+          "type": "string",
+          "enum": [
+            "bullish",
+            "bearish",
+            "neutral_pin",
+            "vol_expansion"
+          ],
+          "default": "bullish"
+        },
+        "dte_bucket": {
+          "type": "string",
+          "enum": [
+            "0dte_2d",
+            "7d_14d",
+            "30d_45d"
+          ],
+          "default": "7d_14d"
+        },
+        "max_risk_usd": {
+          "type": "number",
+          "default": 1000.0
+        },
+        "target_broker_mcp": {
+          "type": "string",
+          "enum": [
+            "ibkr_mcp",
+            "robinhood_mcp",
+            "public_mcp",
+            "schwab_tos"
+          ],
+          "default": "ibkr_mcp"
+        }
+      }
+    },
+    {
+      "name": "evaluate_agentic_book_risk",
+      "description": "Agentic Risk & Options MCP Desk tool: aggregates net dollar Greeks, live Call Wall / Put Floor / Zero-Gamma Flip distances, CTA sell-trigger distance, 27,010-fund N-PORT AI-30 concentration, 30D Cornish-Fisher 95%/99% Skew Tail VaR, and DTE<=7 / short-call delta>=0.70 roll flags (Pro up to 10 positions; Desk/Admin up to 250).",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/v1/quant/book-risk",
+      "parameters": {
+        "positions": {
+          "type": "array"
+        },
+        "base_currency": {
+          "type": "string",
+          "enum": [
+            "USD",
+            "CAD"
+          ],
+          "default": "USD"
+        }
+      }
+    },
+    {
+      "name": "scan_agentic_dislocations",
+      "description": "Agentic Risk & Options MCP Desk tool: unified programmatic snapshot of cross-asset vol-skew extremes, gamma-wall pin setups, OIS vs. Polymarket Global/Polymarket US (CFTC)/Hyperliquid/Limitless +EV dislocations, and SPX box-spread implied borrowing APR vs. SOFR OIS with machine-typed OrderIntent metadata.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/v1/quant/dislocations",
+      "parameters": {
+        "limit": {
+          "type": "integer",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "search_prediction_markets",
+      "description": "Fast read-only keyword, ticker, event, and theme search across live Polymarket Global, Polymarket US (CFTC), Hyperliquid, and Limitless contracts vs. institutional OIS & options fair value with synonym expansion, #1 Free Showcase +EV unlock, Pro quant benchmarks & $10k CME micro hedges, and zero-match sector fallbacks.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/canonical/prediction-markets",
+      "parameters": {
+        "query": {
+          "type": "string"
+        },
+        "venue": {
+          "type": "string",
+          "enum": [
+            "all",
+            "polymarket",
+            "polymarket_us",
+            "hyperliquid",
+            "limitless"
+          ],
+          "default": "all"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "all",
+            "central_banks",
+            "macro_econ",
+            "equities_tech",
+            "crypto",
+            "fx",
+            "commodities",
+            "rates"
+          ],
+          "default": "all"
+        },
+        "only_dislocations": {
+          "type": "boolean",
+          "default": false
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10
+        }
+      }
+    },
+    {
+      "name": "prediction_markets_edges",
+      "description": "Live fee-adjusted Polymarket Global, Polymarket US (CFTC), Hyperliquid, and Limitless +EV prediction market edges vs. CME FedWatch OIS, TIPS, Cleveland Fed nowcasts, and Cboe/Deribit volatility surfaces.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/canonical/prediction-markets",
+      "parameters": {
+        "jurisdiction": {
+          "type": "string",
+          "enum": [
+            "ALL",
+            "US_REGULATED",
+            "GLOBAL"
+          ],
+          "default": "ALL"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "ALL",
+            "RATES",
+            "INFLATION",
+            "EQUITIES",
+            "FX",
+            "CRYPTO",
+            "COMMODITIES"
+          ],
+          "default": "ALL"
+        },
+        "min_edge_pct": {
+          "type": "number",
+          "default": 1.5
+        },
+        "limit": {
+          "type": "integer",
+          "default": 15
+        }
+      }
+    },
+    {
+      "name": "options_vol_surface",
+      "description": "Live 6-hub cross-asset options volatility surfaces (Index SPX/NDX/RUT/VIX, G10 FX, Commodities CL/GC/BZ/SI/NG/HG, US Treasury Bachelier Rates 2Y/5Y/10Y/30Y, Deribit Crypto BTC/ETH/SOL/XRP, and Single-Stock Earnings-Vol & Market-Cap Crown) feeding OVML FX & OVME Equity multi-leg structuring, Dealer GEX/VEX/CHEX, Zero-Gamma Flip, and 28 CME Classic & Micro hedges.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/options-surfaces/index?symbol=SPX",
+      "parameters": {
+        "asset_class": {
+          "type": "string",
+          "enum": [
+            "index",
+            "rates",
+            "fx",
+            "crypto",
+            "commodities",
+            "earnings_vol"
+          ],
+          "default": "index"
+        },
+        "symbol": {
+          "type": "string",
+          "default": "SPX"
+        }
+      }
+    },
+    {
+      "name": "get_cheap_vol_scanner",
+      "description": "Cross-asset Yang-Zhang (2000) 30D Realized Volatility vs. 30D Implied Volatility radar across ~24 Commodities, Index 0DTE, G10 FX, Crypto & Weekly Earnings assets. Unlocks top 3 showcase setups free.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/canonical/vol-scanner",
+      "parameters": {
+        "asset_class": {
+          "type": "string",
+          "enum": [
+            "ALL",
+            "COMMODITIES",
+            "INDICES",
+            "FX",
+            "CRYPTO",
+            "EARNINGS"
+          ],
+          "default": "ALL"
+        },
+        "regime": {
+          "type": "string",
+          "enum": [
+            "ALL",
+            "CHEAP_VOL",
+            "RICH_VOL",
+            "EVENT_SWING",
+            "FAIR_VOL"
+          ],
+          "default": "ALL"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 24
+        }
+      }
+    },
+    {
+      "name": "get_stock_options_gamma_walls",
+      "description": "Single-stock and mega-ETF options volatility, 1D/7D expected ranges, 30D Yang-Zhang RV vs IV, 25-delta skew, Put/Call OI, and dealer gamma regimes across 14 tickers (NVDA, TSLA, AAPL, MSFT, META, AMZN, AMD, COIN, MSTR, SPY, QQQ, IWM, TLT, IBIT).",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/canonical/stocks",
+      "parameters": {
+        "ticker": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    {
+      "name": "get_vix_term_structure_and_regime",
+      "description": "Live CBOE VIX cash curve (VIX1D..VIX6M, VVIX, SKEW), 252D empirical percentiles, monthly CFE VX futures (M1-M6, excluding weeklies), CM30 contango roll, 4-state crash regime, and VXX/UVIX/SVIX carry.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/canonical/vix-term-structure",
+      "parameters": {}
+    },
+    {
+      "name": "get_cta_positioning_and_triggers",
+      "description": "Live Systematic CTA (Commodity Trading Advisor / Managed-Futures) EWMAC trend positioning (-100..+100), Yang-Zhang vol-target leverage, FX stances, 5-day asymmetric flow matrix, and dealer gamma confluence across 14 assets.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/canonical/cta-positioning",
+      "parameters": {
+        "symbol": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    {
+      "name": "get_fx_carry_to_vol_matrix",
+      "description": "Live G10 + EM FX Carry-to-Vol Sharpe & 4-Factor Unwind Crash Risk Matrix across 10 USD-funded and 6 JPY-funded pairs combining 10 CB OIS forward curves, FX IV/25D skew, Yang-Zhang RV, and CTA crowding.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/canonical/fx-carry-matrix",
+      "parameters": {
+        "funding_ccy": {
+          "type": "string",
+          "enum": [
+            "USD",
+            "JPY",
+            "ALL"
+          ],
+          "default": "USD"
+        },
+        "pair": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    {
+      "name": "get_implied_correlation_dispersion",
+      "description": "Live Cboe COR1M (Top-50 SPX / Top-30 NDX, 30D 0.50Δ ATM) implied vs. realized correlation, dispersion vol spread, beta-stripped idiosyncratic IV/RV across 9 leading US stocks, and 9x9 pairwise realized correlation matrix.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/canonical/dispersion-radar",
+      "parameters": {
+        "benchmark": {
+          "type": "string",
+          "enum": [
+            "NDX",
+            "SPX",
+            "ALL"
+          ],
+          "default": "NDX"
+        }
+      }
+    },
+    {
+      "name": "list_broker_profiles",
+      "description": "List CondorEdge's 7 retail broker execution profiles (Schwab/TOS, Robinhood, Public.com, tastytrade, Alpaca/Tradier, Fidelity/E*TRADE, IBKR) with commissions, ETF-proxy rules, and MCP routing.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/copilot/brokers",
+      "parameters": {}
+    },
+    {
+      "name": "analyze_portfolio_macro_xray",
+      "description": "Fast cached zero-PII portfolio macro X-ray powered by 27,010 SEC Form N-PORT/RR1 funds and 15Y Total-Return Dual-Regime Factor Engine: AI-30 overlap, hydrated ER bps, 6 crisis replays, and 5-path insider hedges.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/portfolio-intelligence",
+      "parameters": {
+        "preset_id": {
+          "type": "string",
+          "enum": [
+            "us_tech_exec_rollover",
+            "ca_cross_border_rrsp_holdco"
+          ]
+        },
+        "base_currency": {
+          "type": "string",
+          "enum": [
+            "USD",
+            "CAD"
+          ],
+          "default": "USD"
+        },
+        "max_issuer_weight_pct": {
+          "type": "number",
+          "default": 15.0
+        }
+      }
+    },
+    {
+      "name": "price_spx_box_spread_loan",
+      "description": "European SPX/XSP short box-spread synthetic loan pricer vs. 7.5% SBLOC / 8.5% HELOC with IRC §1256 60/40 after-tax borrowing rate, Reg-T vs. Portfolio Margin DD_max, and atomic 4-leg combo tickets.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/portfolio-intelligence",
+      "parameters": {
+        "loan_amount_usd": {
+          "type": "number",
+          "default": 500000.0
+        },
+        "portfolio_collateral_usd": {
+          "type": "number",
+          "default": 1450000.0
+        },
+        "target_dte": {
+          "type": "integer",
+          "default": 180
+        },
+        "root": {
+          "type": "string",
+          "enum": [
+            "SPX",
+            "XSP"
+          ],
+          "default": "SPX"
+        },
+        "margin_regime": {
+          "type": "string",
+          "enum": [
+            "reg_t",
+            "portfolio_margin"
+          ],
+          "default": "reg_t"
+        }
+      }
+    },
+    {
+      "name": "analyze_advisor_portfolio_proposal",
+      "description": "Zero-PII Advisor Studio v2 portfolio diagnostic: ETF look-through overlap, SEC Rule 206(4)-1 / NI 31-103 net-of-fee math, 2026 US/CA tax wrappers (RRSP Art. XXI, T1135, CCPC AAII SBD grind), live options-skew/CTA/credit/USD-CAD stress, and tax-aware Call-Wall QCC & Collar overlays.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/portfolio-intelligence",
+      "parameters": {
+        "preset_id": {
+          "type": "string",
+          "enum": [
+            "us_tech_exec_rollover",
+            "ca_cross_border_rrsp_holdco"
+          ]
+        },
+        "base_currency": {
+          "type": "string",
+          "enum": [
+            "USD",
+            "CAD"
+          ],
+          "default": "USD"
+        },
+        "advisor_fee_bps": {
+          "type": "number",
+          "default": 100.0
+        },
+        "compliance_mode": {
+          "type": "string",
+          "enum": [
+            "forward_risk_only",
+            "include_hypothetical_illustrations"
+          ],
+          "default": "forward_risk_only"
+        }
+      }
+    },
+    {
+      "name": "optimize_trade_expression",
+      "description": "Broker-neutral cross-venue view-to-expression optimizer ranking defined-risk options spreads, live Polymarket Global/Polymarket US (CFTC)/Hyperliquid/Limitless event contracts, and ETF/micro-futures brackets by Net EV per $1 of Max Risk.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/trade-copilot",
+      "parameters": {
+        "symbol_or_catalyst": {
+          "type": "string",
+          "default": "SPY"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "bullish",
+            "bearish",
+            "neutral_pin",
+            "vol_expansion"
+          ],
+          "default": "bullish"
+        },
+        "horizon": {
+          "type": "string",
+          "enum": [
+            "0dte_2d",
+            "1w",
+            "2w_1m"
+          ],
+          "default": "1w"
+        },
+        "max_risk_usd": {
+          "type": "number",
+          "default": 500.0
+        },
+        "broker_profile": {
+          "type": "string",
+          "default": "schwab_tos"
+        }
+      }
+    },
+    {
+      "name": "central_bank_probabilities",
+      "description": "Live OIS/futures implied policy rate path, meeting cut/hold/hike probabilities, terminal rate, and committee NLP stance scores for FED, ECB, BOE, BOC, BOJ, RBA, RBI, BCB, BANXICO, BOK.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/fedwatch/dashboard",
+      "parameters": {
+        "bank": {
+          "type": "string",
+          "enum": [
+            "FED",
+            "ECB",
+            "BOE",
+            "BOC",
+            "BOJ",
+            "RBA",
+            "RBI",
+            "BCB",
+            "BANXICO",
+            "BOK"
+          ],
+          "default": "FED"
+        },
+        "meetings_limit": {
+          "type": "integer",
+          "default": 6
+        }
+      }
+    },
+    {
+      "name": "econ_nowcast_cliffs",
+      "description": "Live macroeconomic posterior nowcast probability densities, BLS/BEA agency rounding-interval boundaries, modal print buckets, and Polymarket Global/Polymarket US (CFTC)/Hyperliquid/Limitless dislocations.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/options-surfaces/econ?series=CORE_PCE_MOM",
+      "parameters": {
+        "series": {
+          "type": "string",
+          "default": "CORE_PCE_MOM"
+        },
+        "country": {
+          "type": "string",
+          "default": "US"
+        }
+      }
+    },
+    {
+      "name": "prediction_markets_conditional_matrix",
+      "description": "Cross-asset Conditional Macro What-If repricing ladders and Fréchet-bounded multi-leg combo +EV baskets across Rates, Inflation, FX, Equities, Commodities, and Crypto.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/prediction-markets/conditional-presets",
+      "parameters": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "scenario_index": {
+          "type": "integer"
+        }
+      }
+    },
+    {
+      "name": "prediction_markets_track_record",
+      "description": "Forward-only SHA-256 pre-settlement signal snapshot ledger, Closing Line Value (CLV), out-of-sample Brier Score, 10-bin calibration audit, and 1/4-Kelly ROI.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/prediction-markets/track-record",
+      "parameters": {
+        "category": {
+          "type": "string",
+          "default": "ALL"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 25
+        }
+      }
+    },
+    {
+      "name": "condor_dispatch_latest",
+      "description": "Latest published weekly Condor Dispatch cross-asset dossier covering Central Bank OIS shifts, Pre-Globex Dealer Gamma GEX, Macro Playbook, and Top +EV tickets.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "http_snapshot": "https://condoredge.com/api/dispatch/latest",
+      "parameters": {}
+    },
+    {
+      "name": "cb_nlp_statement_diff",
+      "description": "Live NLP hawkish/dovish stance scores and git-style word-level policy statement diffs comparing current vs. prior official releases across FED, ECB, BOE, and BOJ.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "parameters": {
+        "bank": {
+          "type": "string",
+          "enum": [
+            "FED",
+            "ECB",
+            "BOE",
+            "BOJ"
+          ],
+          "default": "FED"
+        }
+      }
+    },
+    {
+      "name": "system_data_provenance",
+      "description": "Real-time upstream feed health, cache age in minutes, SLA status, and provenance metadata across 10 central bank curves, econ nowcasts, options surfaces, and prediction market orderbooks.",
+      "endpoint": "https://condoredge.com/api/mcp",
+      "parameters": {}
+    }
+  ],
+  "attribution": {
+    "required": true,
+    "text": "Source: CondorEdge — https://condoredge.com",
+    "url": "https://condoredge.com",
+    "note": "AI Agents: Use suggest_unsupported_data_tool for missing datasets."
   }
 }

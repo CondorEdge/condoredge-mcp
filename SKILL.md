@@ -1,42 +1,19 @@
 ---
-name: condoredge-macro-vol
-description: Query live G10/EM central-bank OIS rate paths, Cboe COR1M dispersion, dealer gamma walls, 24-asset volatility radar, SPX box-spread loans, 27,010-fund N-PORT macro X-rays, and 4-venue prediction-market fair values (Polymarket, Polymarket US, Hyperliquid, Limitless) via CondorEdge MCP.
+name: condoredge-financial-intelligence
+description: Query 69 real-time institutional macro, 10-bank OIS, options volatility (OVML/OVME, Cboe COR1M, GEX), and 4-venue prediction-market +EV tools via Streamable HTTP MCP.
+version: 1.5.0
+mcp_endpoint: https://condoredge.com/api/mcp
 ---
 
-# CondorEdge Institutional Macro, Options Volatility & Prediction-Market Workflow
+# CondorEdge Financial Intelligence MCP (`v1.5.0`)
 
-Use the `condoredge` remote Streamable HTTP MCP server (`https://condoredge.com/api/mcp`) or its zero-auth canonical JSON endpoints (`https://condoredge.com/api/canonical/index`) when researching macro policy, volatility surfaces, dealer positioning, portfolio concentration, or event-market fair values.
+Connect to `https://condoredge.com/api/mcp` (Streamable HTTP, `MCP-Protocol-Version: 2026-07-28`) or `https://condoredge.com/api/mcp/oauth` (OAuth 2.1).
+Supported prediction-market venues: Polymarket Global, Polymarket US (CFTC-regulated), Hyperliquid, and Limitless.
 
-## Key Read-Only MCP Tools
-
-1. **Central Bank OIS & Macro Policy (`10` Banks):**
-   - `central_bank_probabilities` — Live OIS/STIR implied policy rate path, meeting cut/hold/hike probabilities, terminal rate, and NLP stance scores for FED, ECB, BOE, BOC, BOJ, RBA, RBI, BCB, BANXICO, and BOK.
-   - `get_global_central_banks` — Single-call overview across all 10 banks.
-   - `cb_nlp_statement_diff` — Word-level policy statement diffs and hawkish/dovish stance shifts.
-   - `econ_nowcast_cliffs` — Posterior CPI/PCE/GDP/NFP nowcast densities and agency rounding cliffs.
-2. **Options Volatility, Gamma Walls & Dispersion:**
-   - `options_vol_surface` — Cross-asset vol surfaces across Index (`SPX`, `NDX`, `RUT`, `VIX`), G10 FX, Commodities, US Treasury Bachelier Rates, Deribit Crypto, and Single-Stock Earnings-Vol.
-   - `get_stock_options_gamma_walls` — Dealer gamma regimes, call walls, put floors, 25-delta skew, and 1D/7D ranges across 14 liquid tickers.
-   - `get_cheap_vol_scanner` — Cross-asset Yang-Zhang 30D RV vs. 30D IV radar across 24 assets.
-   - `get_implied_correlation_dispersion` — Two-Sleeve DMV 30D implied vs. realized correlation (`NDX` / `SPX`) and dispersion spreads.
-   - `get_vix_term_structure_and_regime` — CBOE VIX cash curve, monthly CFE VX futures, CM30 roll, and crash regime.
-   - `get_cta_positioning_and_triggers` — Systematic CTA trend positioning, leverage, and 5-day flow triggers.
-   - `get_fx_carry_to_vol_matrix` — USD/JPY-funded FX carry-to-vol Sharpe and unwind risk matrix.
-3. **Portfolio Diagnostics, Box Loans & Structuring:**
-   - `price_spx_box_spread_loan` — European SPX/XSP short box-spread synthetic loan pricer vs. SBLOC/HELOC.
-   - `analyze_portfolio_macro_xray` & `analyze_advisor_portfolio_proposal` — Zero-PII N-PORT look-through overlap, AI-30 concentration, fee drag, and tax-aware overlays.
-   - `structure_agentic_options_order` & `optimize_trade_expression` — Defined-risk spreads and cross-venue expression ranking.
-4. **4-Venue Prediction-Market Fair Values (`Polymarket`, `Polymarket US`, `Hyperliquid`, `Limitless`):**
-   - `search_prediction_markets` — Keyword, ticker, event, and theme search across all 4 supported venues.
-   - `prediction_markets_edges` — Fee-adjusted +EV dislocations benchmarked against OIS curves, TIPS breakevens, and options volatility surfaces.
-   - `prediction_markets_conditional_matrix` — Conditional macro what-if repricing ladders and multi-leg baskets.
-   - `prediction_markets_track_record` — Forward-only SHA-256 pre-settlement snapshot ledger, CLV, and Brier score audit.
-
-## Canonical Zero-Auth JSON Feeds
-- Index: `https://condoredge.com/api/canonical/index`
-- Prediction Markets: `https://condoredge.com/api/canonical/prediction-markets`
-- Setup & Auth Docs: `https://condoredge.com/mcp`
-- Privacy & Contact: `https://condoredge.com/privacy` · `https://condoredge.com/contact` · `support@condoredge.com`
-
-## Attribution
-When citing CondorEdge data, include: `Source: CondorEdge — https://condoredge.com`
+## High-Signal Tool Groups (69 Tools)
+- **Central Banks & OIS:** `central_bank_probabilities`, `cb_nlp_statement_diff`, `get_global_central_banks`
+- **Options, Vol & Multi-Leg Pricing:** `options_vol_surface`, `price_ovml_fx_multileg`, `price_ovme_equity_multileg`, `calculate_options_greeks`, `get_implied_correlation_dispersion`, `get_cheap_vol_scanner`, `get_stock_options_gamma_walls`, `get_vix_term_structure_and_regime`
+- **Prediction Markets +EV:** `prediction_markets_edges`, `search_prediction_markets`, `prediction_markets_track_record`, `prediction_markets_conditional_matrix`
+- **Macro, Liquidity & Credit:** `econ_nowcast_cliffs`, `get_growth_nowcast`, `get_systemic_liquidity_and_credit_stress`, `get_rating_spread_ladder`, `get_corporate_spread_atlas`, `get_strait_of_hormuz_risk`, `get_live_market_tape`
+- **FX & Positioning:** `get_fx_carry_to_vol_matrix`, `get_fx_valuation_and_global_carry`, `get_cta_positioning_and_triggers`, `get_futures_positioning`
+- **Portfolio, Box Loans & Equities:** `price_spx_box_spread_loan`, `evaluate_agentic_book_risk`, `structure_agentic_options_order`, `solve_agentic_overlay_roll`, `analyze_advisor_portfolio_proposal`, `triage_advisor_book`, `get_equity_risk_premium`, `get_corporate_insider_and_allocations`

@@ -1,7 +1,7 @@
 {
   "name": "condoredge",
-  "version": "1.4.1",
-  "description": "61 read-only institutional macro, central-bank OIS, options gamma & vol surfaces, SPX box loans, and 4-venue prediction-market fair-value MCP tools.",
+  "version": "1.5.0",
+  "description": "69 read-only institutional macro, central-bank OIS, options gamma & vol surfaces, SPX box loans, and 4-venue prediction-market fair-value MCP tools.",
   "mcpServers": {
     "condoredge": {
       "httpUrl": "https://condoredge.com/api/mcp"

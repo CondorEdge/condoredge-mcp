@@ -1,8 +1,23 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
-  "maintainers": [
-    "arashkamyab",
-    "akamyab-prog"
+  "name": "com.condoredge/mcp",
+  "version": "1.5.0",
+  "title": "CondorEdge Financial Intelligence MCP",
+  "description": "69 real-time institutional tools across 162 terminal desks: 10 central banks, 6 options volatility & gamma wall surfaces, OVML/OVME multi-leg pricers, Cboe COR1M dispersion, CTA flows, FX carry-to-vol, macro & GDP growth nowcasts, systemic liquidity & private credit, and 4-venue prediction markets (Polymarket Global, Polymarket US (CFTC), Hyperliquid & Limitless).",
+  "homepage": "https://condoredge.com/mcp",
+  "endpoint": "https://condoredge.com/api/mcp",
+  "oauth_url": "https://condoredge.com/api/mcp/oauth",
+  "tool_count": 69,
+  "terminal_desks_count": 162,
+  "licensed_venues": [
+    "polymarket",
+    "polymarket_us",
+    "hyperliquid",
+    "limitless"
   ],
-  "claim": "glama_claim_UYarlOhwwjyv-vsvUJywV8Kxxw7BQLZ3"
+  "claim": "glama_claim_UYarlOhwwjyv-vsvUJywV8Kxxw7BQLZ3",
+  "maintainers": [
+    "CondorEdge Institutional Research <research@condoredge.com>"
+  ],
+  "license": "Proprietary"
 }
