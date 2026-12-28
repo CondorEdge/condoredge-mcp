@@ -13,6 +13,15 @@ Supported prediction-market venues: **Polymarket Global**, **Polymarket US (CFTC
 - **SSE Fallback:** `https://condoredge.com/mcp`
 - **Docs:** https://condoredge.com/mcp | **Privacy:** https://condoredge.com/privacy | **Support:** support@condoredge.com
 
+### Google Gemini CLI (1-Command Extension)
+
+```bash
+gemini extensions install https://github.com/CondorEdge/condoredge-mcp
+gemini mcp list
+```
+
+Includes official `gemini-extension.json` and `GEMINI.md` routing context with automatic OAuth 2.1 discovery.
+
 ### Claude Desktop / Cursor / VS Code / Cline
 
 ```json

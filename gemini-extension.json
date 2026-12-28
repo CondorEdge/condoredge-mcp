@@ -1,7 +1,8 @@
 {
-  "name": "condoredge",
+  "name": "condoredge-mcp",
   "version": "1.5.0",
-  "description": "69 read-only institutional macro, central-bank OIS, options gamma & vol surfaces, SPX box loans, and 4-venue prediction-market fair-value MCP tools.",
+  "description": "69 institutional macro, options gamma, OIS central-bank, CTA positioning, SPX box-spread & 4-venue prediction-market quant tools via remote OAuth 2.1 MCP.",
+  "contextFileName": "GEMINI.md",
   "mcpServers": {
     "condoredge": {
       "httpUrl": "https://condoredge.com/api/mcp"

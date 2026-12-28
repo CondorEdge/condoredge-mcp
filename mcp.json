@@ -43,7 +43,7 @@
       "documentation_url": "https://condoredge.com/ai",
       "setup_url": "https://condoredge.com/mcp",
       "pricing_url": "https://condoredge.com/pricing",
-      "ovml_calculator_url": "https://condoredge.com/fx-dashboard/options-calculator",
+      "ovml_calculator_url": "https://condoredge.com/options-calculator",
       "ovme_calculator_url": "https://condoredge.com/stocks/options-calculator",
       "github": "https://github.com/CondorEdge/condoredge-mcp",
       "glama": "https://glama.ai/mcp/connectors/com.condoredge/mcp",
