@@ -11,8 +11,8 @@
         "required": false,
         "type": "optional-oauth2-or-bearer",
         "publicTools": true,
-        "free_tier_daily_calls": 15,
-        "anonymous_demo_daily_calls": 3,
+        "free_tier_daily_calls": 5,
+        "anonymous_demo_daily_calls": 0,
         "primary_public_endpoint": "https://condoredge.com/api/mcp"
       },
       "oauth_url": "https://condoredge.com/api/mcp/oauth",
@@ -49,12 +49,12 @@
       "glama": "https://glama.ai/mcp/connectors/com.condoredge/mcp",
       "access_tiers": {
         "anon_demo": {
-          "daily_calls": 3,
+          "daily_calls": 0,
           "auth": "none",
           "endpoint": "https://condoredge.com/api/mcp"
         },
         "free_account": {
-          "daily_calls": 15,
+          "daily_calls": 5,
           "auth": "OAuth 2.1 or ce_free_* Bearer key",
           "endpoint": "https://condoredge.com/api/mcp/oauth"
         },
@@ -646,8 +646,8 @@
     "required": false,
     "type": "optional-oauth2-or-bearer",
     "publicTools": true,
-    "free_tier_daily_calls": 15,
-    "anonymous_demo_daily_calls": 3,
+    "free_tier_daily_calls": 5,
+    "anonymous_demo_daily_calls": 0,
     "primary_public_endpoint": "https://condoredge.com/api/mcp"
   },
   "oauth_url": "https://condoredge.com/api/mcp/oauth",
@@ -673,12 +673,12 @@
   "tool_count": 69,
   "access_tiers": {
     "anon_demo": {
-      "daily_calls": 3,
+      "daily_calls": 0,
       "auth": "none",
       "endpoint": "https://condoredge.com/api/mcp"
     },
     "free_account": {
-      "daily_calls": 15,
+      "daily_calls": 5,
       "auth": "OAuth 2.1 or ce_free_* Bearer key",
       "endpoint": "https://condoredge.com/api/mcp/oauth"
     },

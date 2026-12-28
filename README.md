@@ -36,7 +36,7 @@ Includes official `gemini-extension.json` and `GEMINI.md` routing context with a
 
 ## Access Tiers
 - **Keyless Sandbox:** 3 calls/day
-- **Free Account ($0):** 15 calls/day (`ce_free_*` or OAuth 2.1)
+- **Free Account ($0):** 5 calls/day + 1 full Pro sample (`ce_free_*` or OAuth 2.1)
 - **CondorEdge Pro ($39/mo · $89/qtr · $299/yr · 7-day trial):** 1,000 calls/day (50/day trial)
 - **Advisor & Quant Desk ($249/mo · $2,390/yr):** 5,000 calls/day, 250-position batch book risk
 

@@ -4,7 +4,7 @@ You have access to **69 live read-only institutional macro, volatility, options 
 
 ## Authentication & Quota
 - Automatic OAuth 2.1 discovery via `https://condoredge.com/api/mcp` / `https://condoredge.com/api/mcp/oauth` (or `Authorization: Bearer <key>`).
-- **Keyless Sandbox:** 3 calls/day · **Free Account:** 15 calls/day · **Pro:** 1,000 calls/day · **Advisor & Quant Desk:** 5,000 calls/day.
+- **Discovery open** (`initialize`, `tools/list`, `get_condoredge_info`) · **Free Account:** 5 calls/day + 1 full Pro sample · **Pro:** 1,000 calls/day (50/day trial) · **Advisor & Quant Desk:** 5,000 calls/day.
 - All prediction-market edges cover **Polymarket Global**, **Polymarket US (CFTC-regulated)**, **Hyperliquid**, and **Limitless** (net of venue fees).
 
 ## Tool Routing Guide (Disambiguation)
